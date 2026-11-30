@@ -1,13 +1,84 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #1C3988;
-  --color-secondary: #0067A6;
-  --color-accent: #D99057;
+  --bg-main: #F7F9FC;
+  --primary-navy: #1C3988;
+  --accent-blue: #0067A6;
+  --accent-copper: #D99057;
 }
 
 body {
-  font-family: 'Vazirmatn', Tahoma, sans-serif;
-  background-color: #F7F9FC;
-  color: #1E293B;
+  background-color: var(--bg-main);
+  color: #1e293b;
+  font-feature-settings: "ss01";
+}
+
+@keyframes scissorsFlyIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-110px) translateY(-30px) rotate(-220deg) scale(0.45);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(6px) translateY(2px) rotate(-36deg) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) rotate(-42deg) scale(1);
+  }
+}
+
+@keyframes combFlyIn {
+  0% {
+    opacity: 0;
+    transform: translateX(110px) translateY(-30px) rotate(220deg) scale(0.45);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-6px) translateY(2px) rotate(36deg) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) rotate(42deg) scale(1);
+  }
+}
+
+@keyframes badgeGlow {
+  0%, 60% {
+    box-shadow: 0 0 0 0 rgba(217, 144, 87, 0);
+  }
+  80% {
+    box-shadow: 0 0 0 12px rgba(217, 144, 87, 0.18);
+  }
+  100% {
+    box-shadow: 0 10px 25px -5px rgba(28, 57, 136, 0.15);
+  }
+}
+
+@keyframes contentFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-scissors {
+  animation: scissorsFlyIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-comb {
+  animation: combFlyIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-emblem-ring {
+  animation: badgeGlow 1.1s ease-out forwards;
+}
+
+.animate-reveal {
+  opacity: 0;
+  animation: contentFadeUp 0.6s ease-out 0.65s forwards;
 }

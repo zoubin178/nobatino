@@ -9,6 +9,8 @@ export interface SalonSettings {
   id: number;
   salon_name: string;
   business_type: 'female' | 'male';
+  salon_phone?: string;
+  salon_tagline?: string;
   work_days: number[];
   start_time: string;
   end_time: string;
